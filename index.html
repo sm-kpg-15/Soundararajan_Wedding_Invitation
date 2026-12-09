@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Peacock Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=39" />
+</head>
+
+<body class="state-envelope">
+  <div class="royal-stage" id="royal-stage">
+    <!-- Language Switcher (Top Left) -->
+    <button id="lang-toggle-btn" class="lang-toggle-btn" type="button"
+      aria-label="Switch language between English and Tamil">
+      <span id="lang-toggle-label">தமிழ்</span>
+    </button>
+
+    <!-- Invitation PDF Button (Top Right) -->
+    <button id="pdf-open-btn" class="pdf-toggle-btn" type="button"
+      aria-label="View or download wedding invitation PDF">
+      <span id="pdf-open-label">&#128196; Invitation PDF</span>
+    </button>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-modal" class="pdf-modal" hidden role="dialog" aria-modal="true"
+      aria-labelledby="pdf-modal-title">
+      <div class="pdf-modal-backdrop" id="pdf-modal-backdrop"></div>
+      <div class="pdf-modal-sheet">
+        <div class="pdf-modal-header">
+          <span class="pdf-modal-title" id="pdf-modal-title">Wedding Invitation</span>
+          <div class="pdf-modal-actions">
+            <a href="Wedding_invitation.pdf" download="Wedding_invitation.pdf" class="pdf-download-btn"
+              id="pdf-download-btn">
+              &#8681; Download
+            </a>
+            <button type="button" class="pdf-close-btn" id="pdf-close-btn" aria-label="Close PDF viewer">
+              &#10005;
+            </button>
+          </div>
+        </div>
+        <iframe src="Wedding_invitation.pdf#view=FitH" title="Wedding Invitation PDF"
+          class="pdf-viewer-frame" id="pdf-viewer-frame"></iframe>
+      </div>
+    </div>
+
+    <!-- Sunlit Temple Courtyard Backdrop (Ganesha & Muruga Scene) -->
+    <div class="courtyard-backdrop" aria-hidden="true">
+      <div class="courtyard-sunlight"></div>
+      <div class="courtyard-curtains"></div>
+      <div class="courtyard-pillar pillar-left"></div>
+      <div class="courtyard-pillar pillar-right"></div>
+      <div class="courtyard-floor"></div>
+    </div>
+
+    <!-- Falling Rose Petals, Gold Dust & Scratch Sparks Canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- =====================================================
+         SCENE 2: LORD GANESHA & LORD MURUGA ON SWING + ROSE PETALS
+         ===================================================== -->
+    <section id="scene-ganesha" class="scene-ganesha-layer" aria-label="Blessings of Lord Ganesha and Lord Muruga"
+      aria-hidden="true">
+      <div class="ganesha-aura" aria-hidden="true"></div>
+      <div class="swing-rig" id="swing-rig">
+        <img src="assets/Murugan%20and%20Ganesha%20Peacock%20Arch.webp?v=33"
+          alt="Lord Ganesha and Lord Muruga seated on a peacock feather swing" class="ganesha-swing-img" />
+      </div>
+      <button id="skip-ganesha-btn" class="floating-pill-btn" type="button">
+        Continue to Invitation &rarr;
+      </button>
+    </section>
+
+    <!-- =====================================================
+         SCENE 3: 6-PAGE PHONE INVITATION
+         1. City (Animated route draw + heart)
+         2. Parents & Grandparents
+         3. Bride & Groom Only (Peacock Feather Writing)
+         4. Date Reveal via Scratch Card (March 20, 2027) + Sparks + Countdown
+         5. Venue
+         6. Siblings Info (Same Bride/Groom Frame)
+         ===================================================== -->
+    <main id="scene-invite" class="scene-invite-layer" aria-label="Wedding invitation" aria-hidden="true">
+      <div class="invite-scroll-container" id="invite-scroll-container">
+
+        <!-- PAGE 1: CITY (Tirunelveli -> Drawn Dotted Line & Couple Join -> Ambasamudram) -->
+        <section class="invite-page" id="page-city" aria-label="Cities">
+          <img src="assets/page1-city-peacock.jpg?v=28" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="city-oval-content">
+            <div class="city-stop city-stop-top">
+              <div class="city-art-box city-art-tirunelveli">
+                <img src="assets/city-tirunelveli-new.png?v=28" alt="Tirunelveli temple and bridge"
+                  class="city-symbol-img" />
+                <div class="city-banner-label city-banner-tirunelveli" id="cfg-city-above">Tirunelveli</div>
+              </div>
+            </div>
+
+            <!-- Animated Drawn Dotted Line + Couple Join Image -->
+            <div class="city-route-wrap">
+              <svg id="city-route-svg" class="city-connect-svg" viewBox="0 0 260 110" preserveAspectRatio="none"
+                aria-hidden="true">
+                <path id="city-dotted-path" d="M 168 0 C 186 32, 152 44, 130 55 C 108 66, 74 78, 92 110" fill="none"
+                  stroke="#8b5a12" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1.5 7.5"
+                  vector-effect="non-scaling-stroke" />
+              </svg>
+
+              <img src="assets/JOIN.webp?v=28" alt="Bride and groom holding hands" class="city-join-img" />
+            </div>
+
+            <div class="city-stop city-stop-bottom">
+              <div class="city-art-box city-art-ambai">
+                <img src="assets/city-ambasamudram-new.png?v=28" alt="Ambasamudram temple, hills and dam"
+                  class="city-symbol-img" />
+                <div class="city-banner-label city-banner-ambai" id="cfg-city-below">Ambasamudram</div>
+              </div>
+            </div>
+
+            <a href="#page-parents" class="page-scroll-pill light-pill" data-scroll-to="page-parents"
+              id="pill-city-next">
+              Scroll to Family &darr;
+            </a>
+          </div>
+        </section>
+
+        <!-- PAGE 2: PARENTS & GRANDPARENTS ONLY -->
+        <section class="invite-page" id="page-parents" aria-label="Parents and Grandparents">
+          <img src="assets/page2-couple-anim.jpg" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="oval-inner-content">
+            <div class="lineage-block">
+              <p class="kicker-sm" id="lbl-paternal-gp">Groom's Paternal Grandparents</p>
+              <p class="parents-names" id="cfg-paternal-gp">Late P.Soundararajan - Late S.Amsavalli</p>
+
+              <p class="kicker-sm" id="lbl-maternal-gp">Groom's Maternal Grandparents</p>
+              <p class="parents-names" id="cfg-maternal-gp">T.Balakrishnan - Late B.Prema</p>
+
+              <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+
+              <p class="kicker-sm" id="lbl-groom-parents">Groom's Parents</p>
+              <p class="parents-names" id="cfg-groom-parents">S.Gnanasekaran - B.Prabavathi</p>
+
+              <p class="kicker-sm" id="lbl-bride-parents">Bride's Parents</p>
+              <p class="parents-names" id="cfg-bride-parents">S.Rajeshwari</p>
+
+              <p class="invite-prelude" id="lbl-parents-invite">
+                Cordially invite you to grace the auspicious wedding ceremony
+              </p>
+            </div>
+
+            <a href="#page-couple" class="page-scroll-pill light-pill" data-scroll-to="page-couple"
+              id="pill-parents-next">
+              Scroll for Bride &amp; Groom &darr;
+            </a>
+          </div>
+        </section>
+
+        <!-- PAGE 3: BRIDE & GROOM ONLY (PEACOCK FEATHER WRITING) -->
+        <section class="invite-page" id="page-couple" aria-label="Bride and Groom Names">
+          <img src="assets/page2-couple-anim.jpg" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="oval-inner-content">
+            <p class="kicker-sm" id="lbl-couple-kicker">United In Love</p>
+
+            <div class="quill-stage" id="quill-stage">
+              <!-- Groom Name Written by Peacock Feather -->
+              <div class="write-line write-line-1">
+                <span class="couple-script-line" id="cfg-groom-name">Groom Name</span>
+              </div>
+
+              <div class="write-line write-line-amp">
+                <span class="couple-amp">&amp;</span>
+              </div>
+
+              <!-- Bride Name Written by Peacock Feather -->
+              <div class="write-line write-line-2">
+                <span class="couple-script-line" id="cfg-bride-name">Bride Name</span>
+              </div>
+
+              <!-- Animated Peacock Feather Pen -->
+              <img src="assets/peacock-pen.png?v=18" class="peacock-quill" id="peacock-quill" alt=""
+                aria-hidden="true" />
+            </div>
+
+            <div class="couple-actions">
+              <button type="button" id="replay-write-btn" class="mini-replay-write">
+                &#9998; Replay Writing
+              </button>
+              <a href="#page-date" class="page-scroll-pill light-pill" data-scroll-to="page-date" id="pill-couple-next">
+                Scroll for Date &darr;
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: DATE VIA SCRATCH CARD (MARCH 20, 2027) + SPARKS + COUNTDOWN -->
+        <section class="invite-page" id="page-date" aria-label="Scratch to reveal wedding date">
+          <img src="assets/page3-date-anim.jpg" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="date-top-zone">
+            <h2 class="scratch-title" id="scratch-heading">Scratch to Reveal Date</h2>
+
+            <div class="scratch-plaque-box" id="scratch-medallion">
+              <img src="assets/scratch-card-frame.png" alt="" class="scratch-frame-art" aria-hidden="true" />
+
+              <div class="scratch-inner-slot">
+                <div class="scratch-revealed-face" id="scratch-revealed-face">
+                  <span class="revealed-day" id="cfg-wedding-day">Monday</span>
+                  <strong class="revealed-date" id="cfg-wedding-date">February 1, 2027</strong>
+
+                  <!-- Twinkling Sparks Around Revealed Date -->
+                  <span class="date-spark sp-1" aria-hidden="true">&#10022;</span>
+                  <span class="date-spark sp-2" aria-hidden="true">&#10022;</span>
+                  <span class="date-spark sp-3" aria-hidden="true">&#10023;</span>
+                  <span class="date-spark sp-4" aria-hidden="true">&#10022;</span>
+                  <span class="date-spark sp-5" aria-hidden="true">&#10023;</span>
+                  <span class="date-spark sp-6" aria-hidden="true">&#10022;</span>
+                </div>
+
+                <canvas id="scratch-canvas" class="scratch-canvas" width="280" height="180"
+                  aria-label="Scratch off the gold foil to reveal February 1, 2027"></canvas>
+              </div>
+            </div>
+
+            <p class="scratch-hint" id="scratch-hint">
+              <span id="lbl-scratch-rub">Rub the gold foil</span>
+              <button type="button" id="quick-reveal-btn" class="quick-reveal-link">or tap to reveal</button>
+            </p>
+          </div>
+
+          <!-- Golden Calendar Plaque Countdown (Revealed Inside Plaque When Scratched) -->
+          <div class="date-plaque-zone">
+            <div class="countdown-reveal" id="countdown-reveal" hidden>
+              <div class="countdown-grid" aria-label="Wedding countdown">
+                <div class="cd-tile">
+                  <span class="cd-num" id="cd-days">00</span>
+                  <span class="cd-lbl" id="lbl-cd-days">Days</span>
+                </div>
+                <div class="cd-tile">
+                  <span class="cd-num" id="cd-hours">00</span>
+                  <span class="cd-lbl" id="lbl-cd-hours">Hrs</span>
+                </div>
+                <div class="cd-tile">
+                  <span class="cd-num" id="cd-mins">00</span>
+                  <span class="cd-lbl" id="lbl-cd-mins">Min</span>
+                </div>
+                <div class="cd-tile">
+                  <span class="cd-num" id="cd-secs">00</span>
+                  <span class="cd-lbl" id="lbl-cd-secs">Sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="plaque-waiting" id="plaque-waiting">Countdown starts once date is revealed</p>
+
+          <a href="#page-venue" class="page-scroll-pill bottom-edge-pill" data-scroll-to="page-venue"
+            id="pill-date-next">
+            Scroll for Venue &darr;
+          </a>
+        </section>
+
+        <!-- PAGE 5: VENUE -->
+        <section class="invite-page" id="page-venue" aria-label="Wedding Venue">
+          <img src="assets/page4-venue-anim.jpg" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="venue-inner-content">
+            <div class="venue-block">
+              <p class="kicker-sm" id="lbl-venue-kicker">Auspicious Venue</p>
+              <p class="venue-detail-line" id="cfg-venue-time">Muhurtham Timing :<br />9:20 am to 10:15 am</p>
+              <p class="venue-detail-line" id="cfg-venue-temple">Temple :<br />Arumuganayinar Sannidhi, Arulmigu Nellaiappar Arultharum Kanthimathi Amman Temple, Tirunelveli Town, Tirunelveli</p>
+              <p class="venue-kicker-label" id="lbl-venue-mahal">Mahal</p>
+              <h2 class="venue-heading" id="cfg-venue-name">Sri Iyyappan Thirumana Mandapam, Vannarpettai, Tirunelveli</h2>
+              <a href="https://maps.app.goo.gl/fWk3mhfN4jH2AkWk9?g_st=aw" target="_blank" rel="noopener noreferrer"
+                class="venue-map-btn" id="btn-venue-map">
+                &#x1F4CD; View on Map
+              </a>
+            </div>
+
+            <a href="#page-siblings" class="page-scroll-pill light-pill" data-scroll-to="page-siblings"
+              id="pill-venue-next">
+              Scroll for Siblings &darr;
+            </a>
+          </div>
+        </section>
+
+        <!-- PAGE 6: SIBLINGS INFO (USES SAME BRIDE & GROOM DETAIL FRAME) -->
+        <section class="invite-page" id="page-siblings" aria-label="Siblings Best Wishes">
+          <img src="assets/page2-couple-anim.jpg" alt="" class="invite-bg-img" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-left" aria-hidden="true" />
+          <img src="assets/bell-sprite.png" alt="" class="swaying-bell swaying-bell-right" aria-hidden="true" />
+
+          <div class="oval-inner-content">
+            <div class="siblings-block">
+              <p class="kicker-sm" id="lbl-siblings-kicker">With Warm Love &amp; Best Wishes From</p>
+              <h2 class="siblings-heading" id="lbl-siblings-title">Siblings</h2>
+              <div class="gold-flourish" aria-hidden="true">
+                <span></span><i></i><span></span>
+              </div>
+
+              <p class="kicker-sm" id="lbl-groom-siblings">Groom's Siblings</p>
+              <p class="siblings-list-item" id="cfg-groom-sib-1">G.Vignesuwari - G.Selvakumar</p>
+              <p class="siblings-list-item" id="cfg-groom-sib-2">G.Krishnan</p>
+
+              <p class="kicker-sm" id="lbl-bride-siblings">Bride's Sibling</p>
+              <p class="siblings-list-item" id="cfg-bride-sib-1">R.Abinaya</p>
+
+              <p class="siblings-note" id="cfg-siblings-note">
+                Eagerly waiting to welcome you and celebrate together!
+              </p>
+            </div>
+
+            <button id="replay-btn" class="replay-pill-btn" type="button">
+              &#8634; Replay Invitation
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- =====================================================
+         SCENE 1: PEACOCK FEATHER DOUBLE DOORS (AUTO-OPENS, NO BUTTON)
+         ===================================================== -->
+    <section id="scene-doors" class="scene-doors-layer" aria-label="Peacock doors">
+      <div class="door-panel door-left" id="door-left"></div>
+      <div class="door-panel door-right" id="door-right"></div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 0: ROYAL ENVELOPE FIRST SCREEN + BUTTON.PNG
+         ===================================================== -->
+    <section id="scene-envelope" class="scene-envelope-layer" aria-label="Royal wedding envelope cover">
+      <div class="envelope-body" aria-hidden="true"></div>
+      <div class="envelope-flap" aria-hidden="true"></div>
+
+      <div class="envelope-seal-wrap" id="seal-center">
+        <button id="sv-seal-btn" class="seal-img-btn" type="button"
+          aria-label="Tap the royal seal button to open the wedding envelope">
+          <span class="seal-pulse-ring" aria-hidden="true"></span>
+          <img src="assets/b.webp?v=21" alt="Royal Peacock S A Seal" class="seal-btn-img" />
+        </button>
+        <p class="tap-hint" id="lbl-tap-hint">Tap to Open Invitation</p>
+      </div>
+    </section>
+
+    <!-- Sound Toggle Button -->
+    <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" aria-label="Toggle chime sound"
+      title="Sound On">
+      <span id="sound-icon-on">&#128266;</span>
+      <span id="sound-icon-off" hidden>&#128263;</span>
+    </button>
+  </div>
+
+  <audio id="bg-music" src="WhatsApp%20Audio%202026-12-09%20at%2019.13.03.mp3" loop preload="auto"></audio>
+  <script src="script.js?v=36"></script>
+</body>
+
+</html>
