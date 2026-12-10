@@ -20,7 +20,7 @@ const INVITATION_I18N = {
     groomParents: "Groom's Parents",
     groomParentsNames: "S.Gnanasekaran - B.Prabavathi",
     brideParents: "Bride's Parents",
-    brideParentsNames: "S.Rajeshwari",
+    brideParentsNames: "A.Ramasamy - S.Rajeshwari",
     parentsInvite: "Cordially invite you to grace the auspicious wedding ceremony",
     parentsNext: "Scroll for Bride & Groom ↓",
     coupleKicker: "United In Love",
@@ -76,7 +76,7 @@ const INVITATION_I18N = {
     groomParents: "மணமகன் பெற்றோர்",
     groomParentsNames: "S.ஞானசேகரன் - B.பிரபாவதி",
     brideParents: "மணமகள் பெற்றோர்",
-    brideParentsNames: "S.ராஜேஸ்வரி",
+    brideParentsNames: "A.ராமசாமி - S.ராஜேஸ்வரி",
     parentsInvite: "நடைபெறும் சுப முகூர்த்த திருமண விழாவிற்கு அன்புடன் அழைக்கின்றோம்",
     parentsNext: "மணமக்கள் பெயர்களை காண்க ↓",
     coupleKicker: "அன்பால் இணையும் நெஞ்சங்கள்",
@@ -742,7 +742,7 @@ function setupChoreography(particlesApi, scratchApi, countdownCtrl, quillCtrl) {
     particlesApi.spawnSparkBurst(0.5, 0.51, 42);
     playChimeSequence("open");
     if (bgMusic && soundEnabled) {
-      bgMusic.play().catch(() => {});
+      bgMusic.play().catch(() => { });
     }
 
     // 1. Envelope parts smoothly along its V-cut (flap up, body down) uncovering Peacock Doors
@@ -821,7 +821,7 @@ function setupChoreography(particlesApi, scratchApi, countdownCtrl, quillCtrl) {
     soundBtn.title = soundEnabled ? "Sound On" : "Sound Muted";
     if (bgMusic) {
       if (soundEnabled && !document.body.classList.contains("state-envelope")) {
-        bgMusic.play().catch(() => {});
+        bgMusic.play().catch(() => { });
       } else if (!soundEnabled) {
         bgMusic.pause();
       }
