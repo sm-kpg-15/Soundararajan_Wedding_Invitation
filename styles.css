@@ -383,6 +383,7 @@ body.state-invite .scene-envelope-layer {
 .envelope-flap {
   position: absolute;
   inset: 0;
+  background-color: #4e0914;
   background-image: url("assets/envelope.webp?v=21");
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -447,6 +448,18 @@ body.state-envelope-open .envelope-seal-wrap {
   perspective: 1100px;
   pointer-events: none;
   transition: opacity 0.45s ease 1s, visibility 0.45s ease 1s;
+}
+
+body.state-envelope .scene-doors-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+body.state-envelope-open .scene-doors-layer {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
 }
 
 body.state-opening .scene-doors-layer,
